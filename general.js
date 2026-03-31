@@ -6,53 +6,44 @@ const BASE_URL = "http://localhost:3000";
 async function getAllBooks() {
     try {
         const response = await axios.get(`${BASE_URL}/books`);
-        console.log("All Books:");
-        console.log(response.data);
+        return response.data;
     } catch (error) {
-        console.error("Error fetching all books:", error.message);
+        return { error: "Error fetching all books" };
     }
 }
 
 // Task 11: Get book by ISBN (Promises)
 function getBookByISBN(isbn) {
-    axios.get(`${BASE_URL}/books/isbn/${isbn}`)
-        .then(response => {
-            console.log(`Book with ISBN ${isbn}:`);
-            console.log(response.data);
-        })
-        .catch(error => {
-            console.error("Error fetching book by ISBN:", error.message);
-        });
+    return axios.get(`${BASE_URL}/books/isbn/${isbn}`)
+        .then(response => response.data)
+        .catch(error => ({ error: "Error fetching book by ISBN" }));
 }
 
 // Task 12: Get books by Author (Async/Await)
 async function getBooksByAuthor(author) {
     try {
-        const response = await axios.get(`${BASE_URL}/books/author/${encodeURIComponent(author)}`);
-        console.log(`Books by Author (${author}):`);
-        console.log(response.data);
+        const response = await axios.get(
+            `${BASE_URL}/books/author/${encodeURIComponent(author)}`
+        );
+        return response.data;
     } catch (error) {
-        console.error("Error fetching books by author:", error.message);
+        return { error: "Error fetching books by author" };
     }
 }
 
 // Task 13: Get books by Title (Async/Await)
 async function getBooksByTitle(title) {
     try {
-        const response = await axios.get(`${BASE_URL}/books/title/${encodeURIComponent(title)}`);
-        console.log(`Books with Title (${title}):`);
-        console.log(response.data);
+        const response = await axios.get(
+            `${BASE_URL}/books/title/${encodeURIComponent(title)}`
+        );
+        return response.data;
     } catch (error) {
-        console.error("Error fetching books by title:", error.message);
+        return { error: "Error fetching books by title" };
     }
 }
 
-// Call functions (for testing)
-getAllBooks();
-getBookByISBN("978-1");
-getBooksByAuthor("John Doe");
-getBooksByTitle("Node");
-
+// Export functions
 module.exports = {
     getAllBooks,
     getBookByISBN,
